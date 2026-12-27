@@ -70,6 +70,12 @@ test('exported chart values preserve source medians and missing observations', (
   }
   const missing = charts.filter(c => c.dataset === 'scaling').flatMap(c => c.points).filter(p => p.status !== 'ok');
   expect(missing.length).toBeGreaterThan(0); expect(missing.every(p => p.value === null)).toBeTruthy();
+  const skipped = charts.find(c => c.id === 'scaling-unmatched-brackets-html-wall').points.filter(p => p.reader === 'spec' && p.status !== 'ok');
+  expect(skipped).toEqual([
+    { reader: 'spec', x: 260, value: null, low: null, high: null, status: 'refused' },
+    { reader: 'spec', x: 1028, value: null, low: null, high: null, status: 'skipped' },
+  ]);
+  expect(readFileSync('_site/charts/scaling-unmatched-brackets-html-wall.csv', 'utf8')).toContain('spec,1028,,,,skipped');
 });
 test('mobile layout fits the viewport', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
