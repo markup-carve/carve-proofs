@@ -37,6 +37,11 @@ function preview(html, title) {
 }
 let data, charts;
 const unique = values => [...new Set(values)].sort();
+const DOCUMENT_ONLY = ['resolution', 'dialect-probe'];
+function fixtureName(row) {
+  const wrap = row.id.match(/^(.*)@(\d+)$/);
+  return wrap ? `${wrap[1]} / space ${row.before.slice(0, Number(wrap[2])).split(' ').length}` : row.id;
+}
 function outputs(row, target) {
   target.append(el('h2', row.id), pre(row.source), el('p', `Reader groups: ${row.groups.map(g => g.join(' + ')).join(' | ')}`));
   const grid = el('div', undefined, 'outputs');
@@ -101,17 +106,17 @@ function behavior() {
       const show = () => { const row = report.reproducers[Number(choice.input.value)]; witness.replaceChildren(el('h2', row.id), pre(row.source), el('p', fmt(row.classification)), table(['Reader', 'Output'], ['jsCurrent', 'jsReleased', 'ocaml'].map(k => [k, pre(row[k])]))); };
       choice.input.onchange = show; show(); content.append(details('All recorded differences', report.differences)); return;
     }
-    const rows = report.rows, families = unique(rows.map(r => r.family));
+    const rows = report.rows.filter(r => r.view !== 'kernel' || !DOCUMENT_ONLY.includes(r.family)), families = unique(rows.map(r => r.family));
     const summary = [];
     for (const family of families) for (const reader of unique(rows.map(r => r.view || r.reader))) { const sample = rows.filter(r => r.family === family && (r.view || r.reader) === reader); if (sample.length) for (const expected of unique(sample.map(r => r.expected || 'exploratory'))) { const subset = sample.filter(r => (r.expected || 'exploratory') === expected); summary.push([family, labels[reader] || reader, expected === 'different' ? 'Change control' : expected === 'equal' ? 'Invariance claim' : 'Exploratory', subset.filter(r => r.outcome === 'equal').length, subset.filter(r => r.outcome === 'different').length, subset.length]); } }
     content.append(table(['Edit family', 'Reader / view', 'Expectation', 'Unchanged', 'Changed', 'Observations'], summary));
-    if (name === 'djot-v-results') content.append(el('p', `Kernel and document are two views of the same ${new Set(rows.map(r => `${r.family}/${r.id}`)).size} fixtures. Document postprocessing includes generated heading IDs. The recorded streaming suite contains ${report.streaming.length} cases.`, 'note'));
+    if (name === 'djot-v-results') content.append(el('p', `Kernel and document are two views of the same ${new Set(rows.map(r => `${r.family}/${r.id}`)).size} fixtures. Resolution and dialect probes read HTML from the document API, so they appear under the document view only. Document postprocessing includes generated heading IDs. The recorded streaming suite contains ${report.streaming.length} cases.`, 'note'));
     const family = select('Edit family', families), result = select('Outcome', ['all', 'different', 'equal']);
     const filters = el('div', undefined, 'controls'); filters.append(family.label, result.label); const list = el('div'), witness = el('div'); content.append(filters, list, witness);
     const render = () => {
       const filtered = rows.filter(r => r.family === family.input.value && (result.input.value === 'all' || r.outcome === result.input.value));
-      const ids = unique(filtered.map(r => r.id)); const choice = select('Fixture', ids); list.replaceChildren(choice.label, el('p', `${ids.length} fixtures in this selection`));
-      const show = () => { witness.replaceChildren(); const grid = el('div', undefined, 'outputs'); for (const row of rows.filter(r => r.family === family.input.value && r.id === choice.input.value)) { const c = el('article', undefined, 'card'); c.append(el('h3', `${labels[row.reader] || row.reader}${row.view ? ` / ${row.view}` : ''}`), badge(row.expected ? `Expected ${row.expected}; observed ${row.outcome}` : row.outcome || 'dialect probe', row.expected ? row.expected !== row.outcome : row.outcome === 'different'), el('h3', 'Before / input'), pre(row.before ?? row.source), el('h3', 'After'), pre(row.after ?? '(no edit)'), details('Before tree / HTML', row.left ?? row.html ?? row.leftHash), details('After tree', row.right ?? row.rightHash ?? '(not applicable)')); grid.append(c); } witness.append(grid); };
+      const ids = unique(filtered.map(fixtureName)); const choice = select('Fixture', ids); list.replaceChildren(choice.label, el('p', `${ids.length} fixtures in this selection`));
+      const show = () => { witness.replaceChildren(); const grid = el('div', undefined, 'outputs'); for (const row of rows.filter(r => r.family === family.input.value && fixtureName(r) === choice.input.value)) { const c = el('article', undefined, 'card'); c.append(el('h3', `${labels[row.reader] || row.reader}${row.view ? ` / ${row.view}` : ''}`), badge(row.expected ? `Expected ${row.expected}; observed ${row.outcome}` : row.outcome || 'dialect probe', row.expected ? row.expected !== row.outcome : row.outcome === 'different'), ...(fixtureName(row) === row.id ? [] : [el('p', `Recorded case: ${row.id}`)]), el('h3', 'Before / input'), pre(row.before ?? row.source), el('h3', 'After'), pre(row.after ?? '(no edit)'), details('Before tree / HTML', row.left ?? row.html ?? row.leftHash), details('After tree', row.right ?? row.rightHash ?? '(not applicable)')); grid.append(c); } witness.append(grid); };
       choice.input.onchange = show; show();
     };
     family.input.onchange = render; result.input.onchange = render; render();
