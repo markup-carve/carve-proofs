@@ -212,3 +212,30 @@ test('paired JavaScript controls expose both rounds and exact exports', async ({
   await expect(page.locator('tbody')).toContainText('carve / round 2');
   await expect(page.locator('.chart')).toHaveAttribute('src', /current-costs-inline-links-direct-html-probe-wall.svg$/);
 });
+
+test('wrapping edits show every reader for the same separator', async ({ page }) => {
+  await page.goto('/#behavior');
+  for (const [dataset, family, count] of [['comparison-results', 'wrapping', 35], ['comparison-contracts', 'eligible-prose-wrap', 17]]) {
+    await page.getByLabel('Dataset').selectOption(dataset);
+    await page.getByLabel('Edit family', { exact: true }).selectOption(family);
+    await expect(page.getByLabel('Fixture', { exact: true }).locator('option')).toHaveCount(count);
+    await page.getByLabel('Fixture', { exact: true }).selectOption('strong / space 2');
+    await expect(page.locator('.outputs article > h3:first-child')).toHaveText(['Carve', 'Djot JavaScript', 'CommonMark']);
+    await expect(page.locator('.outputs article')).toContainText(['Recorded case: strong@11', 'Recorded case: strong@11', 'Recorded case: strong@12']);
+  }
+});
+
+test('document API observations are not attributed to the Djot kernel', async ({ page }) => {
+  await page.goto('/#behavior');
+  await page.getByLabel('Dataset').selectOption('djot-v-results');
+  for (const [family, fixture] of [['resolution', 'full/defined'], ['dialect-probe', 'comment']]) {
+    await expect(page.locator('tbody tr').filter({ hasText: family })).toHaveCount(1);
+    await expect(page.locator('tbody tr').filter({ hasText: family })).toContainText('document');
+    await page.getByLabel('Edit family', { exact: true }).selectOption(family);
+    await page.getByLabel('Fixture', { exact: true }).selectOption(fixture);
+    await expect(page.locator('.outputs article > h3:first-child')).toHaveText(['djot-v / document']);
+  }
+  await page.getByLabel('Edit family', { exact: true }).selectOption('locality');
+  await expect(page.locator('.outputs article')).toHaveCount(2);
+  await expect(page.locator('main')).toContainText('appear under the document view only');
+});
