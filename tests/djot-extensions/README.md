@@ -66,7 +66,7 @@ For the eight formal witnesses, install Rocq 9.2 / stdlib 9.1 in that opam switc
 npm run proof:djot-extensions -- --check reports/djot-extension-proofs.json
 ```
 
-The proof runner builds the required upstream theory, not its generated test corpus. Both commands run in CI. Add `--output <path>` to either command to save a new record; with `--check` present, writing occurs only after comparison succeeds.
+The proof runner builds the required upstream theory, not its generated test corpus. Both commands ran in CI before this repository was archived. Add `--output <path>` to either command to save a new record; with `--check` present, writing occurs only after comparison succeeds.
 
 To use another implementation, copy `cases.json`, select the matching configuration, and map its AST to the documented projection. Compare each input against its explicit expected tree. A parser without the extension can run just the `djot` expectations. The JSON requires neither JavaScript nor Rocq.
 

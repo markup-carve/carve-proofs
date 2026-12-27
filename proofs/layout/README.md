@@ -102,8 +102,8 @@ Rust are not compared here yet.
 
 ## Run the checks
 
-Use Node 24 or newer and the installed npm dependencies. CI pins OCaml 4.14.2,
-Rocq core 9.2.0 and standard library 9.1.0. In an existing opam switch:
+Use Node 24 or newer and the installed npm dependencies. The recorded checks
+use OCaml 4.14.2, Rocq core 9.2.0 and standard library 9.1.0. In an existing opam switch:
 
 ```sh
 opam install rocq-core.9.2.0 rocq-stdlib.9.1.0
@@ -119,5 +119,8 @@ admissions and disabled kernel checks fail the run.
 
 `npm test` runs the evidence and harness tests. `npm run proof:layout:evidence`
 runs reader comparisons and explicitly reports that proofs were not checked.
-The `Proofs` workflow runs on every push to `main`, pull request to `main`,
-and manual dispatch.
+The former `Proofs` workflow ran these checks on every push to `main`, pull
+request to `main` and manual dispatch. It no longer exists here. Run the
+commands above to check this archive, and see the
+[successor repository](https://github.com/markup-carve/carve-conformance) for
+current automation.
