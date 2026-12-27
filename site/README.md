@@ -1,6 +1,6 @@
 # Evidence site
 
-The [public report](https://markup-carve.github.io/carve-proofs/) presents committed observations as an ownership explorer, language comparison, chart collection, proof map and change history.
+The evidence site presents committed observations as an ownership explorer, language comparison, chart collection, proof map and change history. It is no longer published from this repository: the [former address](https://markup-carve.github.io/carve-proofs/) redirects to the [successor site](https://markup-carve.github.io/carve-conformance/proofs/).
 
 Build and preview with Node 24 and Python 3:
 
@@ -21,7 +21,7 @@ The build reads the committed report files without rerunning benchmarks. Each vi
 
 Language comparisons describe edits within each reader. A changed tree can follow the language rules. CommonMark is the Markdown dialect used here. The ownership suite instead compares four Carve readers under its recorded projection.
 
-The proof inventory links theorem declarations to their source. It does not claim a proof of the complete parser or a runtime complexity bound. Deployment waits for the existing proof and ownership jobs and the site checks. The Djot view preserves the recorded extraction mismatch and upstream consistency failure.
+The proof inventory links theorem declarations to their source. It does not claim a proof of the complete parser or a runtime complexity bound. Before the move, deployment waited for the proof and ownership jobs and the site checks. The Djot view preserves the recorded extraction mismatch and upstream consistency failure.
 
 ## History
 
@@ -29,4 +29,6 @@ The proof inventory links theorem declarations to their source. It does not clai
 
 ## Publishing
 
-The proof workflow builds the site on pull requests and main. Successful main runs deploy the artifact through GitHub Pages. Pages must use GitHub Actions as its build source. Rendered fixture output is isolated in sandboxed frames with network access and scripts blocked; source and tree text use DOM text nodes.
+This repository no longer builds or deploys the site. Its only workflow, `.github/workflows/redirect.yml`, publishes the `redirect/` folder through GitHub Pages. The former proof workflow built the site on pull requests and main and deployed successful main runs. For the current process, see the [successor repository](https://github.com/markup-carve/carve-conformance). A local build still works as described above.
+
+Rendered fixture output is isolated in sandboxed frames with network access and scripts blocked; source and tree text use DOM text nodes.

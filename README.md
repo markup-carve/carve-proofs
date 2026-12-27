@@ -2,6 +2,8 @@
 
 > [!IMPORTANT]
 > This repository moved to [markup-carve/carve-conformance](https://github.com/markup-carve/carve-conformance) (`proofs/`), and its website to <https://markup-carve.github.io/carve-conformance/proofs/>. It is kept read-only for its commit history.
+>
+> The only workflow left here publishes the redirect page. Statements about CI in these documents and in the recorded reports describe the workflows that ran before the move. For current automation, see the [successor repository](https://github.com/markup-carve/carve-conformance).
 
 Checked models of [Carve](https://github.com/markup-carve/carve) parsing rules,
 with tests comparing their predictions against the executable
@@ -97,8 +99,8 @@ Updating the submodule requires rerunning the proofs and reviewing any changed
 trace or discrepancy.
 
 See the [layout model](proofs/layout/README.md) for theorem scope, preconditions,
-recorded differences and trust boundaries. CI runs the tests and compiler check
-on pull requests and pushes to `main`.
+recorded differences and trust boundaries. Before the move, CI ran the tests and
+compiler check on pull requests and pushes to `main`. Here, run them locally.
 
 ## Language properties and scaling
 
@@ -124,7 +126,7 @@ Djot and CommonMark inputs and measures their default JavaScript APIs on the
 same workflow runner. Each API has two rounds of fresh workers with reversed
 reader order. The charts show both rounds. Language differences are recorded
 explicitly, and 28 shared-syntax controls check rendered HTML across readers.
-CI checks the reviewed observations; timing measurements are optional.
+CI checked the reviewed observations before the move; timing measurements were optional.
 
 The [nesting profile](reports/nesting-profile.md) separates parsing, rendering,
 allocation and regex work. It identifies repeated prefix inspection that the
@@ -135,11 +137,12 @@ Run `npm run check:comparison`, `npm run bench:comparison` and
 `npm run profile:nesting` to collect evidence. Regenerate the reports with
 `npm run report:comparison` and `npm run report:profiling`.
 
-For publishable measurements, run the Cross-reader evidence workflow on the
-measurement branch. It records runner provenance, checks host load around each
-worker and uploads raw data plus reports. Download its three JSON reports and
-regenerate the Markdown locally before committing. Local exploratory runs do
-not satisfy the committed evidence validators.
+The committed measurements came from the former Cross-reader evidence workflow,
+which recorded runner provenance, checked host load around each worker and
+uploaded raw data plus reports. That workflow no longer exists here, so new
+publishable measurements belong in the successor repository. Local exploratory
+runs do not satisfy the committed evidence validators, which still require
+controlled GitHub Actions provenance.
 
 The [cost profile](reports/current-costs.md) compares position options and
 allocation, with a separate direct-HTML probe. A rejected probe ends before

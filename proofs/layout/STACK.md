@@ -30,7 +30,7 @@ The fifteen theorem assumption reports must be closed under the global context. 
 
 Rocq extracts `select_candidates` and `selection_visits` to OCaml. The runner compiles that generated code and a small driver, then checks the post-blank ancestor result and two candidate visits, an ancestor claim overriding inner fallback, and rejection of a sibling claim. This executes the same model definitions used by the theorems. Extraction, OCaml compilation and the driver's construction of inputs remain trust boundaries; there is no theorem about the handwritten driver. Extraction maps natural numbers to machine integers. The executed example uses small IDs and columns; the unbounded-natural proofs don't establish behavior for arbitrary machine-integer inputs.
 
-The [recorded evidence](../../reports/stack-selection-proofs.json) includes source hashes, theorem names, compiler transcripts, commands and the extracted result. CI recompiles the proofs and runs the helper. The original 26 ownership theorems keep their original scope and source/reader pins.
+The [recorded evidence](../../reports/stack-selection-proofs.json) includes source hashes, theorem names, compiler transcripts, commands and the extracted result. Before this repository was archived, CI recompiled the proofs and ran the helper; `npm run proof:stack` does the same locally. The original 26 ownership theorems keep their original scope and source/reader pins.
 
 ## What remains outside the model
 
